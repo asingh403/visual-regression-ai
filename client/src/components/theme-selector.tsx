@@ -1,0 +1,3 @@
+import { useTheme } from '../hooks/use-theme';
+import type { ThemeMode } from '../types/api';
+export function ThemeSelector({ available, configuredDefault }: { available: ThemeMode[]; configuredDefault: ThemeMode }) { const { theme, setTheme } = useTheme(available, configuredDefault); if (available.length < 2) return null; return <label className="theme-selector">Theme<select aria-label="Theme" value={theme} onChange={(event) => setTheme(event.target.value as ThemeMode)}>{available.map((mode) => <option value={mode} key={mode}>{mode === 'system' ? 'System Default' : mode[0].toUpperCase() + mode.slice(1)}</option>)}</select></label>; }
